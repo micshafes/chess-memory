@@ -67,7 +67,9 @@ python 2_build_database_from_games.py
 
 **Technical details**:
 - Parses PGN to extract positions
-- Calculates video timestamps using move clock times
+- Calculates video timestamps using move clock times; links open when the position
+  appears, before the player starts thinking
+- Does not add back increments, so links in games like 900+10 still open too early
 - Normalizes FEN (removes move counters for better matching)
 - Merges data if position already exists
 

@@ -217,7 +217,13 @@ for file_name in INPUT_FILES:
             comment = move_node.comment
             to_move = "white" if board.turn == chess.WHITE else "black"
 
+            # The position is on the board before the player starts thinking about
+            # this move, so remember the time before adding the time they spend.
+            position_time = total_time_elapsed
+
             # === Calculate elapsed time from clock ===
+            # Note: increments are not added back, so links in games with an
+            # increment (e.g. 900+10) still open earlier than the position.
             current_clock = parse_clock(comment)
             
             # Track time elapsed for video timestamp calculation
@@ -252,7 +258,7 @@ for file_name in INPUT_FILES:
                 }
 
             # === Build YouTube link with timestamp ===
-            link_time = youtube_start + int(total_time_elapsed)
+            link_time = youtube_start + int(position_time)
             video_link = youtube_url.split("&t=")[0] + f"&t={link_time}"
             positions[fen_normalized]["videos"].append(video_link)
 
