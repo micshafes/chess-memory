@@ -225,7 +225,7 @@ pip install -r requirements.txt
 
 Required packages:
 - `requests` - HTTP requests for APIs
-- `python-chess` - Chess game processing and PGN parsing
+- `python-chess` / `chess` (below version 2) - Chess game processing and PGN parsing
 
 ---
 
