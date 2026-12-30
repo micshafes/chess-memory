@@ -9,7 +9,6 @@ requests>=2.31.0
 # Handles PGN parsing, FEN notation, move validation, and board state
 python-chess>=1.999
 
-# Note: chess and chess.pgn are included in python-chess package
-# The separate entries below are for backwards compatibility
-chess>=1.10.0
-chess.pgn>=1.10.0
+# Note: chess.pgn is a module inside the chess package, not a separate package.
+# chess 2.x removed the single `comment` attribute that the scripts read clocks from.
+chess>=1.10.0,<2
